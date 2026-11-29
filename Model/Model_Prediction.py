@@ -1,6 +1,6 @@
-from Training_data import Train_Data
-
-def Predict_Next(w,b,x_train,y_train):
+import numpy as np
+# from Training_data import X_train
+def Predict_Next(w,b,x_train):
     m=x_train.shape[0]
     f_wb=0
 
@@ -12,20 +12,16 @@ def Predict_Next(w,b,x_train,y_train):
 
     return f_wb
 
-"""
-ALSO A WAY FOR PREDICTING FUNCTION
-"""
+def Predict_All(x, w, b):
+    f_wb= np.dot(x, w) + b
+    return f_wb
 
-# def predict(x, w, b):
-#     """
-#     single predict using linear regression
-#     Args:
-#       x (ndarray): Shape (n,) example with multiple features
-#       w (ndarray): Shape (n,) model parameters
-#       b (scalar):             model parameter
-#
-#     Returns:
-#       p (scalar):  prediction
-#     """
-#     p = np.dot(x, w) + b
-#     return p
+w=np.array([1,2000,20000,100])
+b=2
+x_test = np.array([2000, 4, 3, -50])
+
+data=np.genfromtxt('../Data/2026--11--29-28.csv',delimiter=',',skip_header=1)
+X_train = data[:, :4]
+Y_train = data[:, 4]
+print(Predict_All(X_train,w, b))
+

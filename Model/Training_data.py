@@ -19,20 +19,21 @@ for i in range(100):
 
 Train_Data = np.hstack([X_train, Y_train])
 
-save_data = input("CSV kimi yadda saxlamaq üçün 1 daxil edin: ")
-if save_data == "1":
-    folder = os.path.join("..", "data")
-    os.makedirs(folder, exist_ok=True)
+if __name__ == "__main__":
+    save_data = input("CSV kimi yadda saxlamaq üçün 1 daxil edin: ")
+    if save_data == "1":
+        folder = os.path.join("..", "data")
+        os.makedirs(folder, exist_ok=True)
 
-    now = datetime.now().strftime("%Y%m%d-%H%M%S")
-    file_path = os.path.join(folder, f"{now}.csv")
+        now = datetime.now().strftime("%Y--%m--%d-%S")
+        file_path = os.path.join(folder, f"{now}.csv")
 
-    np.savetxt(
-        file_path,
-        Train_Data,
-        delimiter=",",
-        fmt="%d",
-        header="size,number_of_bedrooms,number_of_floor,age_of_home,cost_of_home",
-        comments=""
-    )
-    print("Yadda saxlanıldı:", os.path.abspath(file_path))
+        np.savetxt(
+            file_path,
+            Train_Data,
+            delimiter=",",
+            fmt="%d",
+            header="size,number_of_bedrooms,number_of_floor,age_of_home,cost_of_home",
+            comments=""
+        )
+        print("Yadda saxlanıldı:", os.path.abspath(file_path))

@@ -1,8 +1,20 @@
-def compute_cost(X, y, w, b):
-    m = X.shape[0]
-    cost = 0.0
-    for i in range(m):
-        f_wb_i = np.dot(X[i], w) + b  # (n,)(n,) = scalar (see np.dot)
-        cost = cost + (f_wb_i - y[i]) ** 2  # scalar
-    cost = cost / (2 * m)  # scalar
-    return cost
+import numpy as np
+from Model_Prediction import (Predict_Next,w,b,
+                              X_train,Y_train)
+
+def CostFunction(w,b,x_train,y_train):
+
+    f_wb=Predict_Next(w,b,x_train)
+    m=x_train.shape[0]
+    j_wb=0
+
+    for i in range(0,m):
+
+        j_wb_i=np.square(f_wb-y_train[i])
+        j_wb=j_wb+j_wb_i
+
+    j_wb = (1 / 2 * m) * j_wb
+    return j_wb
+
+cost=CostFunction(w,b,X_train,Y_train)
+print(cost)
