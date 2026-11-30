@@ -20,8 +20,8 @@ def Predict_All(x, w, b):
 # b=2
 # x_test = np.array([2000, 4, 3, -50])
 #
-# data=np.genfromtxt('../Data/2026--11--29-28.csv',delimiter=',',skip_header=1)
-# X_train = data[:, :4]
-# Y_train = data[:, 4]
+data=np.genfromtxt('../Data/2026--11--29-28.csv',delimiter=',',skip_header=1)
+X_train = data[:, :4]
+Y_train = data[:, 4]
 # print(Predict_All(X_train,w, b))
 

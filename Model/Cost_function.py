@@ -1,6 +1,5 @@
 import numpy as np
-from Model_Prediction import (Predict_Next,w,b,
-                              X_train,Y_train)
+from Model_Prediction import (Predict_Next,X_train,Y_train)
 
 def CostFunction(w,b,x_train,y_train):
 
@@ -14,8 +13,6 @@ def CostFunction(w,b,x_train,y_train):
         j_wb_i=np.square(f_wb-y_train[i])
         j_wb=j_wb+j_wb_i
 
-    j_wb = (1 / 2 * m) * j_wb
+    j_wb = j_wb / (2 * m)
     return j_wb
 
-cost=CostFunction(w,b,X_train,Y_train)
-print(cost)
